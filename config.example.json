@@ -1,0 +1,30 @@
+{
+  "spoolDir": "C:\\ProgramData\\NiimbotBridge\\spool",
+  "ghostscriptPath": "auto",
+  "keepProcessedJobs": 20,
+  "printers": [
+    {
+      "id": "b21pro-ble",
+      "windowsName": "Niimbot B21 Pro (Bluetooth)",
+      "model": "B21_PRO",
+      "transport": "ble",
+      "address": "B21_PRO-XXXXXXXXXX",
+      "printTask": "auto",
+      "labelType": "WithGaps",
+      "rotate": "auto",
+      "threshold": 128
+    },
+    {
+      "id": "b1-usb",
+      "windowsName": "Niimbot B1 (USB)",
+      "model": "B1",
+      "transport": "serial",
+      "address": "COM5",
+      "printTask": "auto",
+      "density": 3,
+      "labelType": "WithGaps",
+      "rotate": "auto",
+      "threshold": 128
+    }
+  ]
+}

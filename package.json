@@ -1,0 +1,32 @@
+{
+  "name": "niimbot-bridge",
+  "version": "0.1.0",
+  "description": "Виртуальный принтер Windows для этикеточных принтеров NIIMBOT: печать из Billz, Word, Excel и любых программ по Bluetooth или USB",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/src/index.js",
+  "bin": {
+    "niimbot-bridge": "dist/src/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "node dist/src/cli.js",
+    "start": "node dist/src/cli.js serve",
+    "test": "npm run build && node --test \"dist/test/*.test.js\""
+  },
+  "dependencies": {
+    "@mmote/niimblue-node": "1.4.1",
+    "@mmote/niimbluelib": "0.47.0-node",
+    "async-mutex": "^0.5.0",
+    "commander": "^12.1.0",
+    "sharp": "^0.35.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.9.3"
+  }
+}

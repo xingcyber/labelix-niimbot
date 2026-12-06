@@ -1,0 +1,22 @@
+%!PS-Adobe-3.0
+%%Title: Labelix test label 50x30 mm
+%%BoundingBox: 0 0 142 85
+%%Pages: 2
+%%EndComments
+% 50 mm = 141.73 pt, 30 mm = 85.04 pt
+%%Page: 1 1
+<< /PageSize [141.73 85.04] >> setpagedevice
+0 setgray
+2 setlinewidth
+3 3 135.73 79.04 rectstroke
+/Helvetica-Bold findfont 14 scalefont setfont
+10 60 moveto (LABELIX) show
+/Helvetica findfont 8 scalefont setfont
+10 48 moveto (Price: 25 000 UZS) show
+% simple bar pattern
+10 1 60 { /i exch def i 2 mod 0 eq { i 2 mul 10 add 12 1.2 24 rectfill } if } for
+showpage
+%%Page: 2 2
+<< /PageSize [141.73 85.04] >> setpagedevice
+showpage
+%%EOF

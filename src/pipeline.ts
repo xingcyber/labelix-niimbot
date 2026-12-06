@@ -5,7 +5,7 @@ import type { BridgeConfig, PrinterConfig } from "./config";
 import { log } from "./log";
 import { prepareLabelImage, type PreparedPage } from "./prepare";
 import { printPages, profileFor, withPrinter } from "./printer";
-import { findGhostscript, renderDocument } from "./render";
+import { findGhostscript, isImageFile, renderDocument } from "./render";
 
 export interface ProcessOptions {
   /** Only render and prepare, do not connect to the printer. */
@@ -30,8 +30,10 @@ async function renderAndPrepare(
   printheadPx: number,
   workDir: string
 ): Promise<{ rendered: number; pages: PreparedPage[] }> {
-  const gs = await findGhostscript(cfg.ghostscriptPath);
-  const rendered = await renderDocument(gs, file, dpi, workDir);
+  // Images (PNG/JPG, the test label) need no Ghostscript; only PostScript/PDF documents do.
+  const rendered = isImageFile(file)
+    ? [file]
+    : await renderDocument(await findGhostscript(cfg.ghostscriptPath), file, dpi, workDir);
   const pages: PreparedPage[] = [];
   for (const [i, pagePath] of rendered.entries()) {
     const page = await prepareLabelImage(pagePath, {

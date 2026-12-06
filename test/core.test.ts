@@ -6,6 +6,7 @@ import { test } from "node:test";
 import sharp from "sharp";
 import { parseConfig } from "../src/config";
 import { findModel, MODELS } from "../src/models";
+import { processDocument } from "../src/pipeline";
 import { prepareLabelImage } from "../src/prepare";
 import { findGhostscript, renderDocument } from "../src/render";
 import { makeTestLabel } from "../src/testlabel";
@@ -81,6 +82,19 @@ test("тестовая этикетка 50×30 мм при 300 dpi", async () =>
   const m = await sharp(png).metadata();
   assert.equal(m.width, 591);
   assert.equal(m.height, 354);
+});
+
+test("картинка готовится без Ghostscript (тестовая этикетка на Mac)", async () => {
+  const cfg = parseConfig({
+    spoolDir: os.tmpdir(),
+    ghostscriptPath: "/nonexistent/gs",
+    printers: [{ id: "b1", windowsName: "B1", model: "B1", transport: "ble", address: "B1-TEST" }],
+  });
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "nb-img-")), "label.png");
+  fs.writeFileSync(file, await makeTestLabel(50, 30, 203, "LABELIX · B1"));
+  const r = await processDocument(cfg, cfg.printers[0], file, { dryRun: true });
+  assert.equal(r.pagesRendered, 1);
+  fs.rmSync(path.dirname(file), { recursive: true, force: true });
 });
 
 test("PostScript-задание Windows → страницы нужного размера (Ghostscript)", async (t) => {
